@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SSPoisk ГЦ — Правила замены</title>
+</head>
+<body style="font-family: system-ui; background: #f8f9fa; color: #222; margin: 40px;">
+  <h1>Правила замены ссылок</h1>
+  <div id="rules" style="margin-bottom: 20px;">Загрузка…</div>
+  <a id="editLink" target="_blank" style="display:inline-block; background:#007aff; color:#fff; padding:10px 15px; border-radius:6px; text-decoration:none;">
+    ✏️ Редактировать config.json
+  </a>
+
+  <script>
+    async function load() {
+      try {
+        const res = await fetch('./config.json', {cache: "no-store"});
+        const cfg = await res.json();
+        const rules = cfg.rules || [];
+        const el = document.getElementById('rules');
+        if (!rules.length) el.innerText = 'Правил нет';
+        else {
+          el.innerHTML = '<ol>' + rules.map(r => `<li><code>${r.from}</code> → <code>${r.to}</code></li>`).join('') + '</ol>';
+        }
+        const editUrl = 'https://github.com/FOORIA7272/SSPoisk7272/edit/main/config.json';
+        document.getElementById('editLink').href = editUrl;
+      } catch (e) {
+        document.getElementById('rules').innerText = 'Ошибка: ' + e;
+      }
+    }
+    load();
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "rules": [
+    {
+      "from": "https://www.kinopoisk.ru/",
+      "to": "https://www.sspoisk.ru/"
+    },
+    {
+      "from": "https://kinopoisk.ru/",
+      "to": "https://sspoisk.ru/"
+    },
+    {
+      "from": "https://m.kinopoisk.ru/",
+      "to": "https://m.sspoisk.ru/"
+    }
+  ]
+}
